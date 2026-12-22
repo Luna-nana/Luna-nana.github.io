@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mingyeong Luna Moon</title>
+<meta name="claude:search" content="An academic homepage for a CMU graduate student researching human-AI decision-making and LLM forecasting. Visitors read a short bio, scan publications and research with thumbnails, key results and paper links, and find education, experience and contact links. Quiet, typographic layout with a sidebar profile and a serif reading column, like a researcher's personal website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8ef);--mute:light-dark(#62656e,#9b9eab);
+--line:light-dark(#e6e6ea,#24263a);--soft:light-dark(#f6f6f8,#151729);--acc:light-dark(#1d2bd8,#8e98ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Spectral,Georgia,serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+.sans,nav,.side,.tags,.venue,.links,.k,.yr,figcaption,.m,small{font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px}
+/* sidebar */
+.side{position:sticky;top:0;align-self:start;padding:64px 0 40px;font-size:14.5px;line-height:1.55}
+.side .ph{width:168px;height:168px;border-radius:50%;object-fit:cover;display:block;margin:0 0 22px;border:1px solid var(--line)}
+.side h1{font-family:Spectral,serif;font-weight:500;font-size:34px;line-height:1.08;margin:0 0 10px;letter-spacing:-.01em}
+.side .role{color:var(--mute);margin:0 0 22px}
+.side ul{list-style:none;padding:0;margin:0 0 22px}
+.side li{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.side li svg{width:16px;height:16px;fill:var(--mute);flex:none}
+.side li a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink)}
+.side li a:hover{color:var(--acc)}
+.side h4{font-size:12.5px;font-weight:600;color:var(--mute);margin:0 0 8px;letter-spacing:.01em}
+.side nav a{display:block;color:var(--ink);padding:5px 0;border-left:2px solid var(--line);padding-left:12px}
+.side nav a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+/* main */
+main{padding:64px 0 80px}
+section{margin:0 0 56px}
+h2{font-family:Inter,sans-serif;font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.02em}
+.bio p{margin:0 0 14px;max-width:40em}
+.bio .pos{font-size:27px;line-height:1.25;font-weight:500;margin:0 0 16px;max-width:24em;letter-spacing:-.005em}
+.cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:6px;padding:18px 22px;margin:22px 0 0}
+.cta p{margin:0;line-height:1.5}.cta span{font-family:Inter,sans-serif;font-size:14.5px;color:var(--mute)}
+.cta>div{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-family:Inter,sans-serif;font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:5px;border:1px solid var(--acc);background:var(--acc);color:var(--bg)}
+.btn.o{background:none;color:var(--acc)}
+b,strong{font-weight:600}
+.k{font-size:14px;color:var(--mute)}
+/* entries */
+.e{display:grid;grid-template-columns:290px minmax(0,1fr);gap:30px;padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--line)}
+.e:last-child{border-bottom:0;margin-bottom:0}
+.th{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th.c img{object-fit:contain;padding:6px}
+.th svg{width:100%;height:100%;display:block}
+.e h3{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 6px}
+.au{margin:0 0 4px;font-size:16px;color:var(--mute)}
+.au b{color:var(--ink);font-weight:600}
+.venue{font-size:14px;margin:0 0 10px;color:var(--ink)}
+.venue em{font-style:normal;font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:3px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:1px}
+.pill.a{border-color:var(--acc);color:var(--acc)}
+.e p{margin:0 0 10px;font-size:16.5px}
+.e .mine{font-size:15.5px;border-left:2px solid var(--acc);padding-left:12px;margin:10px 0 12px}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:500}
+.links a{display:inline-flex;align-items:center;min-height:32px}
+.links span{color:var(--mute)}
+.nums{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 12px;font-family:Inter,sans-serif}
+.nums div{font-size:13px;color:var(--mute);line-height:1.3;max-width:13em}
+.nums b{display:block;font-family:Spectral,serif;font-size:24px;font-weight:500;color:var(--ink);line-height:1.15}
+/* cv lists */
+.cv{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 20px}
+.cv .yr{font-size:14px;color:var(--mute);padding-top:3px}
+.cv .it{margin:0 0 16px}
+#news .it{margin-bottom:8px}#news .it p{margin:0}
+.cv .it b{font-weight:600}
+.cv .it .m{display:block;font-size:14px;color:var(--mute)}
+.cv .it p{margin:2px 0 0;font-size:16px}
+.sk{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 20px;font-size:16px}
+.sk dt{font-family:Inter,sans-serif;font-size:14px;color:var(--mute);padding-top:2px}
+.sk dd{margin:0}
+footer{font-family:Inter,sans-serif;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:860px){
+ .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;padding:40px 0 8px;border-bottom:1px solid var(--line)}
+ .side .ph{width:120px;height:120px;margin-bottom:16px}
+ .side nav{display:none}
+ .side ul{display:flex;flex-wrap:wrap;gap:0 18px}
+ main{padding-top:36px}
+ .e{grid-template-columns:minmax(0,1fr);gap:14px}
+ .th{max-width:520px}
+}
+@media(max-width:480px){.cv{grid-template-columns:minmax(0,1fr)}.cv .yr{padding:0}.sk{grid-template-columns:minmax(0,1fr);gap:0}.sk dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+  <img class="ph" src="photo.jpg" alt="Portrait of Mingyeong Luna Moon">
+  <h1>Mingyeong<br>Luna Moon</h1>
+  <p class="role">Master's student, Integrated Innovation for Products &amp; Services<br>Carnegie Mellon University</p>
+  <ul>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.65V21h-4z"/></svg><a href="https://www.linkedin.com/in/mingyeong-luna-moon" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zm7 1.5V8h4.5zM8.5 12v1.5h7V12zm0 3.5V17h7v-1.5z"/></svg><a href="CV_Mingyeong_Luna_Moon.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/></svg><a href="https://scholar.google.com/citations?user=u6cuLogAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.8-8 5-8-5V17h16z"/></svg><a href="mailto:lmoon@andrew.cmu.edu">lmoon@andrew.cmu.edu</a></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Pittsburgh, PA</span></li>
+  </ul>
+  <nav aria-label="Sections">
+    <h4>On this page</h4>
+    <a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#industry">Industry work</a><a href="#education">Education and experience</a><a href="#contact">Contact</a>
+  </nav>
+</aside>
+
+<main>
+<section id="about" class="bio">
+  <h2>About</h2>
+  <p class="pos">Human-AI decision-making for marketing and product decisions</p>
+  <p>AI already sits in the room where business decisions are made. What is still missing is evidence for <b>when it deserves a vote</b>. I study when managers can safely act on AI forecasts, using methods from human-computer interaction and LLM evaluation.</p>
+  <p>The question comes from practice. As a product manager at Samsung and Cheil Worldwide, I worked on 27 devices across more than 80 countries, where every launch meant choosing one option without being able to test them all.</p>
+  <div class="cta">
+    <p><b>I am looking for research assistant and pre-doctoral positions.</b><br><span>lmoon@andrew.cmu.edu</span></p>
+    <div><a class="btn" href="mailto:lmoon@andrew.cmu.edu">Email me</a><a class="btn o" href="CV_Mingyeong_Luna_Moon.pdf" target="_blank" rel="noopener">View CV</a></div>
+  </div>
+</section>
+
+<section id="news">
+  <h2>News</h2>
+  <div class="cv">
+    <div class="yr">Jan 2027</div><div class="it"><p>Starting a semester-long independent study with Prof. Peter Boatwright on forecasting every option in marketing decisions.</p></div>
+    <div class="yr">Dec 2026</div><div class="it"><p>Submitted a manuscript on human oversight of LLM-generated robot plans; now under anonymous review.</p></div>
+    <div class="yr">Sep 2026</div><div class="it"><p>Built Pittsburnt, a heat-resilience simulation for Pittsburgh, at HackCMU 2026.</p></div>
+    <div class="yr">Jul 2026</div><div class="it"><p>"Scaling Evaluation-Time Compute with Reasoning Models as Evaluators" appeared in Findings of ACL 2026.</p></div>
+    <div class="yr">Apr 2026</div><div class="it"><p>RefineBench was presented at ICLR 2026.</p></div>
+  </div>
+</section>
+
+<section id="research">
+  <h2>Current research</h2>
+  <article class="e">
+    <div class="th c"><svg viewBox="0 0 200 150" role="img" aria-label="Illustration: past data leads to a decision point, from which forecasts for three options fan out with different levels of uncertainty"><rect x="0" y="0" width="200" height="150" fill="#f6f6f8"/>
+      <path d="M84 20V130" stroke="#c9cbd4" stroke-width=".8" stroke-dasharray="2 3"/>
+      <path d="M84.0 78.0 89.9 77.0 95.7 74.7 101.6 71.4 107.4 67.3 113.3 62.6 119.1 57.4 125.0 52.1 130.9 46.7 136.7 41.5 142.6 36.7 148.4 32.5 154.3 29.0 160.1 26.4 166.0 25.0L166.0 43.0 160.1 42.9 154.3 43.9 148.4 45.9 142.6 48.7 136.7 52.1 130.9 55.9 125.0 59.9 119.1 63.9 113.3 67.8 107.4 71.3 101.6 74.2 95.7 76.4 89.9 77.7 84.0 78.0Z" fill="#8b8fa0" opacity="0.13"/><path d="M84.0 78.0 89.9 77.2 95.7 75.1 101.6 72.1 107.4 68.3 113.3 63.9 119.1 59.1 125.0 54.0 130.9 49.0 136.7 44.2 142.6 39.7 148.4 35.8 154.3 32.7 160.1 30.5 166.0 29.5L166.0 38.5 160.1 38.8 154.3 40.2 148.4 42.6 142.6 45.7 136.7 49.5 130.9 53.6 125.0 58.0 119.1 62.3 113.3 66.5 107.4 70.3 101.6 73.5 95.7 76.0 89.9 77.5 84.0 78.0Z" fill="#8b8fa0" opacity="0.14"/>
+      <path d="M84.0 78.0 89.9 77.6 95.7 76.9 101.6 75.9 107.4 74.7 113.3 73.3 119.1 71.9 125.0 70.4 130.9 68.9 136.7 67.4 142.6 66.0 148.4 64.7 154.3 63.6 160.1 62.7 166.0 62.0L166.0 74.0 160.1 73.6 154.3 73.5 148.4 73.7 142.6 74.0 136.7 74.4 130.9 75.0 125.0 75.6 119.1 76.2 113.3 76.8 107.4 77.4 101.6 77.8 95.7 78.0 89.9 78.1 84.0 78.0Z" fill="#1d2bd8" opacity="0.1"/><path d="M84.0 78.0 89.9 77.7 95.7 77.2 101.6 76.3 107.4 75.4 113.3 74.2 119.1 73.0 125.0 71.7 130.9 70.4 136.7 69.1 142.6 68.0 148.4 66.9 154.3 66.1 160.1 65.4 166.0 65.0L166.0 71.0 160.1 70.9 154.3 71.0 148.4 71.4 142.6 72.0 136.7 72.7 130.9 73.5 125.0 74.3 119.1 75.1 113.3 76.0 107.4 76.7 101.6 77.3 95.7 77.7 89.9 78.0 84.0 78.0Z" fill="#1d2bd8" opacity="0.18"/>
+      <path d="M84.0 78.0 89.9 77.9 95.7 78.7 101.6 80.1 107.4 82.2 113.3 84.7 119.1 87.5 125.0 90.5 130.9 93.4 136.7 96.1 142.6 98.4 148.4 100.3 154.3 101.4 160.1 101.7 166.0 101.0L166.0 131.0 160.1 129.2 154.3 126.4 148.4 122.7 142.6 118.5 136.7 113.7 130.9 108.7 125.0 103.5 119.1 98.4 113.3 93.4 107.4 88.9 101.6 84.8 95.7 81.6 89.9 79.2 84.0 78.0Z" fill="#8b8fa0" opacity="0.13"/><path d="M84.0 78.0 89.9 78.2 95.7 79.4 101.6 81.3 107.4 83.9 113.3 86.9 119.1 90.2 125.0 93.7 130.9 97.2 136.7 100.5 142.6 103.5 148.4 105.9 154.3 107.7 160.1 108.6 166.0 108.5L166.0 123.5 160.1 122.3 154.3 120.1 148.4 117.1 142.6 113.5 136.7 109.3 130.9 104.9 125.0 100.3 119.1 95.7 113.3 91.3 107.4 87.2 101.6 83.7 95.7 80.8 89.9 78.9 84.0 78.0Z" fill="#8b8fa0" opacity="0.14"/>
+      <path d="M84.0 78.0 89.9 77.4 95.7 75.6 101.6 72.8 107.4 69.3 113.3 65.2 119.1 60.7 125.0 56.0 130.9 51.3 136.7 46.8 142.6 42.7 148.4 39.2 154.3 36.4 160.1 34.6 166.0 34.0" fill="none" stroke="#8b8fa0" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M84.0 78.0 89.9 77.9 95.7 77.4 101.6 76.8 107.4 76.0 113.3 75.1 119.1 74.1 125.0 73.0 130.9 71.9 136.7 70.9 142.6 70.0 148.4 69.2 154.3 68.6 160.1 68.1 166.0 68.0" fill="none" stroke="#1d2bd8" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M84.0 78.0 89.9 78.6 95.7 80.1 101.6 82.5 107.4 85.5 113.3 89.1 119.1 93.0 125.0 97.0 130.9 101.0 136.7 104.9 142.6 108.5 148.4 111.5 154.3 113.9 160.1 115.4 166.0 116.0" fill="none" stroke="#8b8fa0" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M16.0 78.0 20.9 94.0 25.7 90.1 30.6 73.5 35.4 64.6 40.3 71.8 45.1 84.2 50.0 87.3 54.9 79.8 59.7 72.6 64.6 73.3 69.4 78.3 74.3 80.5 79.1 78.9 84.0 78.0" fill="none" stroke="#3a3d48" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="84" cy="78" r="3.6" fill="#fff" stroke="#3a3d48" stroke-width="1.6"/>
+      <circle cx="176" cy="34" r="7" fill="#fff" stroke="#8b8fa0" stroke-width="1.1"/><text x="176" y="37" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#62656e">A</text>
+      <circle cx="176" cy="68" r="7" fill="#1d2bd8" stroke="#1d2bd8" stroke-width="1.1"/><text x="176" y="71" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#fff">B</text>
+      <circle cx="176" cy="116" r="7" fill="#fff" stroke="#8b8fa0" stroke-width="1.1"/><text x="176" y="119" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#62656e">C</text>
+      <g font-family="Inter,sans-serif" font-size="7.5" fill="#62656e"><text x="16" y="141">Past data</text><text x="84" y="141" text-anchor="middle">Decision</text><text x="183" y="141" text-anchor="end">Forecasts</text></g></svg></div>
+    <div>
+      <h3>How Should AI Learn from a Firm's Past Data, and When Should We Trust Its Forecasts?</h3>
+      <p class="au"><b>Mingyeong Luna Moon</b> · advised by Prof. Peter Boatwright</p>
+      <p class="venue"><em>Independent study, Carnegie Mellon University</em> · Spring 2027 <span class="pill">In progress</span></p>
+      <p>Practitioners often give AI models access to historical data by including a few examples in the prompt. In a pilot study of 300 headline-testing decisions, I found preliminary evidence that this common approach did little to improve forecast quality.</p>
+      <p>This led me to two questions: How can AI make better use of a firm's historical data? And when should managers trust its forecasts enough to act on them?</p>
+      <p>Using randomized A/B test data, I compare different ways of incorporating historical evidence into AI forecasts and evaluate them by the cost of choosing the wrong option.</p>
+    </div>
+  </article>
+</section>
+
+<section id="publications">
+  <h2>Publications and manuscripts</h2>
+  <article class="e">
+    <div class="th c"><svg viewBox="0 0 200 150" role="img" aria-label="A reasoning model evaluates several candidate answers and picks one">
+      <rect x="0" y="0" width="200" height="150" fill="#f6f6f8"/>
+      <g fill="#fff" stroke="#d6d7de"><rect x="16" y="28" width="52" height="20" rx="3"/><rect x="16" y="54" width="52" height="20" rx="3"/><rect x="16" y="106" width="52" height="20" rx="3"/></g>
+      <rect x="16" y="80" width="52" height="20" rx="3" fill="#fff" stroke="#1d2bd8" stroke-width="2"/>
+      <g fill="#c7c9d1"><rect x="23" y="35" width="36" height="6" rx="3"/><rect x="23" y="61" width="28" height="6" rx="3"/><rect x="23" y="87" width="38" height="6" rx="3"/><rect x="23" y="113" width="31" height="6" rx="3"/></g>
+      <g fill="none" stroke="#9b9eab" stroke-width="1.3"><path d="M70 38L104 66M70 64L104 73M70 116L104 86"/><path d="M70 90L104 80" stroke="#1d2bd8" stroke-width="2"/></g>
+      <rect x="106" y="54" width="78" height="44" rx="5" fill="#fff" stroke="#1d2bd8" stroke-width="1.6"/>
+      <g font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" fill="#14110f"><text x="145" y="73" font-weight="600">Evaluator</text><text x="145" y="87" fill="#62656e" font-size="8.5">more reasoning</text></g></svg></div>
+    <div>
+      <h3>Scaling Evaluation-Time Compute with Reasoning Models as Evaluators</h3>
+      <p class="au">Seungone Kim, Ian Wu, Jinu Lee, Xiang Yue, Seongyun Lee, <b>Mingyeong Moon</b>, Carolin Lawrence, Kiril Gashteovski, Julia Hockenmaier, Graham Neubig, Sean Welleck</p>
+      <p class="venue"><em>Findings of the Association for Computational Linguistics (ACL)</em>, 2026</p>
+      <p>Do AI evaluators judge better when they are given more compute to reason? Using reasoning models to grade both final answers and individual steps, the paper shows that evaluation accuracy rises with the amount of reasoning. A 32B reasoning evaluator outperformed a 72B model trained specifically for step-level grading (average F1 82.8 vs. 78.3 on ProcessBench).</p>
+      <p class="mine">My contribution: reviewed the law and economics problems used to test whether reasoning evaluators generalize beyond math and code, checking that they fit the paper's evaluation method and goals.</p>
+      <div class="links"><a href="https://aclanthology.org/2026.findings-acl.2102/" target="_blank" rel="noopener">ACL Anthology</a><a href="https://arxiv.org/abs/2503.19877" target="_blank" rel="noopener">arXiv</a></div>
+    </div>
+  </article>
+  <article class="e">
+    <div class="th c"><svg viewBox="0 0 200 150" role="img" aria-label="An answer graded against a checklist of criteria">
+      <rect x="0" y="0" width="200" height="150" fill="#f6f6f8"/>
+      <g font-family="Inter,sans-serif" font-size="9.5" fill="#14110f">
+        <rect x="26" y="20" width="148" height="112" rx="4" fill="#fff" stroke="#d6d7de"/>
+        <text x="38" y="38" font-weight="600">Checklist</text>
+        <g stroke-width="1.6" fill="none">
+          <rect x="38" y="50" width="10" height="10" rx="2" stroke="#1d2bd8"/><path d="M40 55l2.5 2.5 4-5" stroke="#1d2bd8"/>
+          <rect x="38" y="70" width="10" height="10" rx="2" stroke="#1d2bd8"/><path d="M40 75l2.5 2.5 4-5" stroke="#1d2bd8"/>
+          <rect x="38" y="90" width="10" height="10" rx="2" stroke="#9b9eab"/>
+          <rect x="38" y="110" width="10" height="10" rx="2" stroke="#1d2bd8"/><path d="M40 115l2.5 2.5 4-5" stroke="#1d2bd8"/>
+        </g>
+        <g fill="#c7c9d1"><rect x="56" y="52" width="96" height="6" rx="3"/><rect x="56" y="72" width="80" height="6" rx="3"/><rect x="56" y="92" width="102" height="6" rx="3"/><rect x="56" y="112" width="70" height="6" rx="3"/></g>
+      </g></svg></div>
+    <div>
+      <h3>RefineBench: Evaluating Refinement Capability of Language Models via Checklists</h3>
+      <p class="au">Young-Jun Lee, Seungone Kim, Byung-Kwan Lee, <b>Minkyeong Moon</b>, Yechan Hwang, Jong Myoung Kim, Graham Neubig, Sean Welleck, Ho-Jin Choi</p>
+      <p class="venue"><em>International Conference on Learning Representations (ICLR)</em>, 2026 <span class="pill a">Poster</span></p>
+      <p>A benchmark of 1,000 challenging problems across 11 domains that tests whether language models can refine their own answers, graded item by item against problem-specific checklists. Frontier models self-refine poorly (Gemini 2.5 Pro 31.3%, GPT-5 29.1%), while large models reach near-perfect scores within five turns of targeted feedback.</p>
+      <p class="mine">My contribution: reviewed the law and social science problems and their evaluation checklists, confirming that each criterion was clear, measurable and consistent with the benchmark's evaluation method and goals.</p>
+      <div class="links"><a href="https://arxiv.org/abs/2511.22173" target="_blank" rel="noopener">arXiv</a><a href="https://iclr.cc/virtual/2026/poster/10010478" target="_blank" rel="noopener">ICLR poster</a></div>
+    </div>
+  </article>
+  <article class="e">
+    <div class="th c"><svg viewBox="0 0 200 150" role="img" aria-label="A plan of six steps with two steps marked for human review">
+      <rect x="0" y="0" width="200" height="150" fill="#f6f6f8"/>
+      <g fill="#fff" stroke="#d6d7de"><rect x="20" y="62" width="22" height="26" rx="3"/><rect x="48" y="62" width="22" height="26" rx="3"/><rect x="104" y="62" width="22" height="26" rx="3"/><rect x="160" y="62" width="22" height="26" rx="3"/></g>
+      <g fill="#fff" stroke="#1d2bd8" stroke-width="2"><rect x="76" y="62" width="22" height="26" rx="3"/><rect x="132" y="62" width="22" height="26" rx="3"/></g>
+      <g fill="none" stroke="#1d2bd8" stroke-width="1.8"><circle cx="87" cy="40" r="7"/><path d="M92 45l6 6"/><circle cx="143" cy="40" r="7"/><path d="M148 45l6 6"/></g>
+      <text x="100" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#62656e">Which steps should a human check?</text></svg></div>
+    <div>
+      <h3>Human Oversight of LLM-Generated Robot Plans</h3>
+      <p class="au"><b>Mingyeong Luna Moon</b> and two co-authors</p>
+      <p class="venue"><em>Manuscript</em> <span class="pill">Under anonymous review</span></p>
+      <p>When a person can review only a few steps of a plan that a language model wrote for a lab robot, which steps should they look at? The study compares ways of choosing those steps in a simulated lab, using the model's own confidence and how hard each action is to undo. The title, venue and results are withheld until the review is complete.</p>
+      <p class="mine">My contribution: study design, simulation, analysis and writing. The work began as a course project in Human-AI Interaction (Profs. Sherry Wu and Sauvik Das), HCII.</p>
+    </div>
+  </article>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <article class="e">
+    <div class="th" style="aspect-ratio:16/9"><img src="pitt.jpg" alt="Map of Oakland, Pittsburgh with street segments coloured by heat exposure and new street trees marked in green"></div>
+    <div>
+      <h3>Pittsburnt: A Crash Test for City Heat</h3>
+            <p class="venue"><em>HackCMU 2026</em> · September 2026</p>
+      <p>A rule-based simulation that gives every heat-protection option an outcome before a city spends its budget. It scores pedestrian heat exposure in Oakland, Pittsburgh with UTCI and allocates street trees and shade shelters under the budget, with the plan verified against an exact integer program. In a 2035 heatwave test with $250,000, the optimized plan cut severe heat exposure by 12.8%, while reflective pavement left pedestrians slightly worse off.</p>
+      <p class="mine">My contribution: problem framing and product specification; Seungone Kim built the engine and interface.</p>
+      <div class="links"><a href="https://github.com/SeungoneKim/pittsburnt" target="_blank" rel="noopener">Code</a></div>
+    </div>
+  </article>
+</section>
+
+<section id="industry">
+  <h2>Industry work</h2>
+  <article class="e">
+    <div class="th c"><img src="cheil.jpg" alt="Excerpts of two pivot tables from an in-store analytics report, with every number blurred"></div>
+    <div>
+      <h3>Every Demo Phone Is a Sensor: From In-Store Logs in 80 Countries to Launch Decisions</h3>
+      <p class="venue"><em>Samsung – Cheil Worldwide</em> · Product Manager, 2024–26</p>
+      <p>Demo phones in thousands of retail stores record how shoppers handle a new Galaxy device. I planned the retail demo apps, decided with the development team which touchpoints and interactions they log, and turned the logs from more than 80 countries (54 locales) into pivot tables and charts that compare each launch with its predecessors over the same four weeks after launch. The views were shared and used to plan the demo experience for the next launch.</p>
+      <p class="mine">My contribution: the event-logging specification with the development team, data collection into the dashboard, the follow-up analysis, and the pivot tables and visualizations. The data belong to the company, so every number in the write-up is blurred.</p>
+      <div class="links"><a href="Recent_Work_Cheil_InStore_Analytics.pdf" target="_blank" rel="noopener">Write-up (PDF)</a></div>
+    </div>
+  </article>
+</section>
+
+<section id="education">
+  <h2>Education and experience</h2>
+  <div class="cv">
+    <div class="yr">2026–27</div><div class="it"><b>Carnegie Mellon University</b><span class="m">Master of Integrated Innovation for Products &amp; Services · expected Dec 2027</span></div>
+    <div class="yr">2024–26</div><div class="it"><b>Samsung – Cheil Worldwide</b><span class="m">Product Manager, Seoul</span></div>
+    <div class="yr">2021–23</div><div class="it"><b>TBWA Korea</b><span class="m">Global Marketing Intern, Seoul</span></div>
+    <div class="yr">2023</div><div class="it"><b>Yonsei University</b><span class="m">B.A. in Sociology, Seoul</span></div>
+  </div>
+  <div class="links"><a href="CV_Mingyeong_Luna_Moon.pdf" target="_blank" rel="noopener">Coursework, skills and details in my CV (PDF)</a></div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>If my work fits your research group, I would be glad to talk.</p>
+  <div class="cta"><p><span>lmoon@andrew.cmu.edu</span></p><div><a class="btn" href="mailto:lmoon@andrew.cmu.edu">Email me</a></div></div>
+</section>
+
+<footer>Last updated December 2026</footer>
+</main>
+</div>
+</body>
+</html>
